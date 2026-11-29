@@ -19,7 +19,10 @@ export default defineNuxtConfig({
     experimental: { sqliteConnector: 'native' },
     build: {
       markdown: {
-        highlight: { theme: 'nord' },
+        highlight: {
+          theme: 'nord',
+          langs: ['sh']
+        },
         rehypePlugins: {
           'rehype-img-size': { options: { dir: 'public' } }
         }
