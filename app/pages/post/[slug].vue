@@ -30,7 +30,7 @@ useHead({
 </script>
 
 <template>
-  <article class="prose">
+  <article class="prose dark:prose-invert">
     <template v-if="post">
       <h1>{{ post?.title }}</h1>
       <p class="text-neutral-700 dark:text-neutral-200">
