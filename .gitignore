@@ -6,3 +6,4 @@ dist
 .eslintcache
 .nuxt
 .output
+.data

@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-import type { Toc } from '@nuxt/content/types'
+import type { PageCollectionItemBase } from '@nuxt/content'
 
-const props = defineProps<{ value?: Toc }>()
+const props = defineProps<{ value?: PageCollectionItemBase['body']['toc'] }>()
 
 const isShow = !(
-  props.value?.links.length === 0 || props.value?.links[0].id === 'footnote-label'
+  props.value?.links.length === 0 || props.value?.links[0]?.id === 'footnote-label'
 )
 </script>
 

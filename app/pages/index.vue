@@ -1,14 +1,14 @@
 <script lang="ts" setup>
 const { data: posts } = await useAsyncData(
   'posts',
-  () => queryContent('post').sort({ date: -1 }).only(['title', 'date', '_path']).find()
+  () => queryCollection('posts').select('title', 'date', 'path').order('date', 'DESC').all()
 )
 </script>
 
 <template>
   <div class="mt-4 space-y-2" role="list">
-    <div v-for="post in posts" :key="post._path" class="flex" role="listitem">
-      <NuxtLink :to="post._path">{{ post.title }}</NuxtLink>
+    <div v-for="post in posts" :key="post.path" class="flex" role="listitem">
+      <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
       <hr>
       <time :datetime="post.date">{{ formatTime(post.date) }}</time>
     </div>

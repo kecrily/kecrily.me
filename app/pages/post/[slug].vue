@@ -3,7 +3,7 @@ const route = useRoute()
 const postSlug = computed(() => `post-${route.params.slug}`)
 const { data: post } = await useAsyncData(
   postSlug,
-  () => queryContent(route.path).findOne()
+  () => queryCollection('posts').path(route.path).first()
 )
 
 if (!post.value)
@@ -14,7 +14,7 @@ useHead({
   meta: [
     { name: 'description', content: post.value?.description },
     { name: 'keywords', content: Array.isArray(post.value?.tags) ? post.value.tags.join(', ') : '' },
-    { property: 'og:url', content: site.canonical + post.value?._path },
+    { property: 'og:url', content: site.canonical + post.value?.path },
     { property: 'og:type', content: 'article' },
     { property: 'og:title', content: post.value?.title },
     { property: 'og:description', content: post.value?.description },
@@ -24,14 +24,14 @@ useHead({
     { name: 'twitter:image', content: site.canonical + (post.value?.cover || '/avatar.jpg') }
   ],
   link: [
-    { rel: 'canonical', href: site.canonical + post.value?._path }
+    { rel: 'canonical', href: site.canonical + post.value?.path }
   ]
 })
 </script>
 
 <template>
   <article class="prose">
-    <ContentDoc :head="false">
+    <template v-if="post">
       <h1>{{ post?.title }}</h1>
       <p class="text-neutral-700 dark:text-neutral-200">
         发布于 <time :datetime="post?.date">{{ formatTime(post?.date) }}</time>
@@ -39,6 +39,6 @@ useHead({
 
       <Toc :value="post?.body?.toc" />
       <ContentRenderer :value="post" />
-    </ContentDoc>
+    </template>
   </article>
 </template>

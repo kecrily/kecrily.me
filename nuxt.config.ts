@@ -1,8 +1,5 @@
 export default defineNuxtConfig({
   compatibilityDate: '2025-05-13',
-  future: {
-    compatibilityVersion: 4
-  },
 
   modules: ['@nuxt/content', '@unocss/nuxt'],
   app: { rootId: '_', buildAssetsDir: 'k' },
@@ -19,10 +16,13 @@ export default defineNuxtConfig({
   },
 
   content: {
-    highlight: { theme: 'nord' },
-    markdown: {
-      rehypePlugins: {
-        'rehype-img-size': { dir: 'public' }
+    experimental: { sqliteConnector: 'native' },
+    build: {
+      markdown: {
+        highlight: { theme: 'nord' },
+        rehypePlugins: {
+          'rehype-img-size': { options: { dir: 'public' } }
+        }
       }
     }
   },

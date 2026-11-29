@@ -1,6 +1,7 @@
+import { queryCollection } from '@nuxt/content/server'
 import { Feed } from 'feed'
 import { toHtml } from 'hast-util-to-html'
-import { serverQueryContent } from '#content/server'
+import { toHast } from 'minimark/hast'
 import { site } from '~/composables'
 
 function processNode(node: any) {
@@ -32,7 +33,7 @@ function processNode(node: any) {
   return node
 }
 
-export const generateFeed = async(event: any) => {
+export const generateFeed = async(event: Parameters<typeof queryCollection>[0]) => {
   const feed = new Feed({
     title: site.name,
     id: `${site.canonical}/`,
@@ -52,17 +53,17 @@ export const generateFeed = async(event: any) => {
     copyright: ''
   })
 
-  const posts = await serverQueryContent(event, 'post').sort({ date: -1 }).find()
+  const posts = await queryCollection(event, 'posts').order('date', 'DESC').all()
 
   for (const post of posts) {
     feed.addItem({
-      id: `${site.canonical}${post._path}`,
+      id: `${site.canonical}${post.path}`,
       title: post.title!,
-      link: `${site.canonical}${post._path}`,
+      link: `${site.canonical}${post.path}`,
       description: post.description!,
       date: new Date(post.date),
       image: post.cover ? `${site.canonical}${post.cover}` : undefined,
-      content: toHtml(processNode(post.body))
+      content: toHtml(processNode(toHast({ type: 'minimark', value: post.body.value })))
     })
   }
 

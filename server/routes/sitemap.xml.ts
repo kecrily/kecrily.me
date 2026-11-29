@@ -1,15 +1,15 @@
+import { queryCollection } from '@nuxt/content/server'
 import { SitemapStream, streamToPromise } from 'sitemap'
-import { serverQueryContent } from '#content/server'
 import { site } from '~/composables'
 
 export default defineEventHandler(async(event) => {
-  const routes = await serverQueryContent(event).find()
+  const routes = await queryCollection(event, 'posts').select('path').all()
   const sitemap = new SitemapStream({ hostname: site.canonical })
 
   sitemap.write({ url: '/', changefreq: 'daily' })
 
   for (const route of routes)
-    sitemap.write({ url: route._path, changefreq: 'monthly' })
+    sitemap.write({ url: route.path, changefreq: 'monthly' })
 
   sitemap.end()
 

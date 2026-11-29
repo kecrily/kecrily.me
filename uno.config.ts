@@ -7,6 +7,10 @@ import {
 import type { CSSObject } from 'unocss'
 
 const cssExtend: Record<string, CSSObject> = {
+  'h1': {
+    'margin': '1rem 0',
+    'font-weight': '600',
+  },
   'h1 > a, h2 > a, h3 > a, h4 > a, h5 > a, h6 > a': {
     'text-decoration': 'none'
   },
