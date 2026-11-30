@@ -6,6 +6,10 @@ const props = defineProps<{ value?: PageCollectionItemBase['body']['toc'] }>()
 const isShow = !(
   props.value?.links.length === 0 || props.value?.links[0]?.id === 'footnote-label'
 )
+
+function scrollToHeading(id: string) {
+  document.getElementById(id)?.scrollIntoView()
+}
 </script>
 
 <template>
@@ -18,7 +22,7 @@ const isShow = !(
           :key="link.id"
           class="pl-3 -ml-px border-l border-transparent hover:border-neutral-400 dark:hover:border-neutral-300 transition-colors"
         >
-          <NuxtLink :to="`#${link.id}`" class="block py-1 hover:text-neutral-900 dark:hover:text-white transition-colors">{{ link.text }}</NuxtLink>
+          <a :href="`#${link.id}`" class="block py-1 hover:text-neutral-900 dark:hover:text-white transition-colors" @click.prevent="scrollToHeading(link.id)">{{ link.text }}</a>
         </li>
       </ul>
     </nav>
