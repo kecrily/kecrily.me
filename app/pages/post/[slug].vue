@@ -34,7 +34,12 @@ useHead({
     <template v-if="post">
       <h1>{{ post?.title }}</h1>
       <p class="text-neutral-700 dark:text-neutral-200">
-        发布于 <time :datetime="post?.date">{{ formatTime(post?.date) }}</time>
+        发布于<NuxtTime
+          :datetime="post.date"
+          year="numeric"
+          month="short"
+          day="numeric"
+        />
       </p>
 
       <Toc :value="post?.body?.toc" />

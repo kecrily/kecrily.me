@@ -45,6 +45,10 @@ useHead({
 <style>
 @import '@unocss/reset/tailwind.css';
 
+html {
+  text-autospace: normal;
+}
+
 body {
   @apply p-5 lg:p-8 mx-auto bg-base text-base;
   max-width: 70ch;

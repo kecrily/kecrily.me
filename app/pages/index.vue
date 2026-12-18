@@ -10,7 +10,13 @@ const { data: posts } = await useAsyncData(
     <div v-for="post in posts" :key="post.path" class="flex" role="listitem">
       <NuxtLink :to="post.path">{{ post.title }}</NuxtLink>
       <hr>
-      <time :datetime="post.date">{{ formatTime(post.date) }}</time>
+      <NuxtTime
+        :datetime="post.date"
+        year="numeric"
+        month="short"
+        day="numeric"
+        locale="en-US"
+      />
     </div>
   </div>
 </template>
