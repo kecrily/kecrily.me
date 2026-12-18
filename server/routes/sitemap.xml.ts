@@ -1,8 +1,9 @@
 import { queryCollection } from '@nuxt/content/server'
+import { defineHandler } from 'nuxt/server'
 import { SitemapStream, streamToPromise } from 'sitemap'
 import { site } from '~/composables'
 
-export default defineEventHandler(async(event) => {
+export default defineHandler(async(event) => {
   const routes = await queryCollection(event, 'posts').select('path').all()
   const sitemap = new SitemapStream({ hostname: site.canonical })
 
@@ -13,7 +14,7 @@ export default defineEventHandler(async(event) => {
 
   sitemap.end()
 
-  appendHeader(event, 'Content-Type', 'application/xml')
+  event.res.headers.set('Content-Type', 'application/xml')
 
   return streamToPromise(sitemap)
 })

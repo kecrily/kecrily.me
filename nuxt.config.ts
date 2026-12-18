@@ -2,7 +2,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-05-13',
 
   modules: ['@nuxt/content', '@unocss/nuxt'],
-  app: { rootId: '_', buildAssetsDir: 'k' },
+  app: { rootAttrs: { id: '_' }, buildAssetsDir: 'k' },
 
   nitro: {
     prerender: {
