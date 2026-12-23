@@ -30,6 +30,7 @@ useHead({
 </script>
 
 <template>
+  <div class="reading-progress" aria-hidden="true" />
   <article class="prose dark:prose-invert">
     <template v-if="post">
       <h1>{{ post?.title }}</h1>
@@ -47,3 +48,38 @@ useHead({
     </template>
   </article>
 </template>
+
+<style scoped>
+.reading-progress {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .reading-progress {
+    display: block;
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: reading-progress 1ms linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@keyframes reading-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media print {
+  .reading-progress {
+    display: none;
+  }
+}
+</style>
