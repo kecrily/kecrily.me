@@ -24,7 +24,8 @@ export default defineNuxtConfig({
           langs: ['sh']
         },
         rehypePlugins: {
-          'rehype-img-size': { options: { dir: 'public' } }
+          'rehype-img-size': { options: { dir: 'public' } },
+          '@microflash/rehype-figure': {}
         }
       }
     }
