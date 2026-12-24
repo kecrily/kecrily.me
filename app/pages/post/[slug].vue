@@ -66,12 +66,15 @@ useHead({
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
-    animation: reading-progress 1ms linear both;
+    animation: reading-progress linear both;
     animation-timeline: scroll(root block);
   }
 }
 
 @keyframes reading-progress {
+  from {
+    transform: scaleX(0);
+  }
   to {
     transform: scaleX(1);
   }
