@@ -22,9 +22,9 @@ useHead({
   link: [
     { rel: 'canonical', href: site.canonical },
     { rel: 'icon', href: '/favicon.ico' },
-    { rel: 'alternate', href: '/feed.xml', title: `${site.name}'s RSS 2.0`, type: 'application/atom+xml' },
-    { rel: 'alternate', href: '/feed.atom', title: `${site.name}'s Atom RSS`, type: 'application/rss+xml' },
-    { rel: 'alternate', href: '/feed.atom', title: `${site.name}'s JSON Feed`, type: 'application/feed+json' },
+    { rel: 'alternate', href: '/feed.xml', title: `${site.name}'s RSS 2.0`, type: 'application/rss+xml' },
+    { rel: 'alternate', href: '/feed.atom', title: `${site.name}'s Atom RSS`, type: 'application/atom+xml' },
+    { rel: 'alternate', href: '/feed.json', title: `${site.name}'s JSON Feed`, type: 'application/feed+json' },
     { rel: 'me', href: 'https://github.com/kecrily' },
     { rel: 'me', href: 'mailto:kecrily@gmail.com' },
     { rel: 'pgpkey authn', href: 'https://keys.openpgp.org/vks/v1/by-fingerprint/6492E00686064BD8561BADBDA2547DFF0237D6EC' },
