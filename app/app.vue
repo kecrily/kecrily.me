@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { defineLink } from '@unhead/vue'
+
 useHead({
   htmlAttrs: { lang: 'zh-cmn-Hans-CN' },
   titleTemplate(title) {
@@ -25,12 +27,11 @@ useHead({
     { rel: 'alternate', href: '/feed.xml', title: `${site.name}'s RSS 2.0`, type: 'application/rss+xml' },
     { rel: 'alternate', href: '/feed.atom', title: `${site.name}'s Atom RSS`, type: 'application/atom+xml' },
     { rel: 'alternate', href: '/feed.json', title: `${site.name}'s JSON Feed`, type: 'application/feed+json' },
-    { rel: 'me', href: 'https://github.com/kecrily' },
     { rel: 'me', href: 'mailto:kecrily@gmail.com' },
-    { rel: 'pgpkey authn', href: 'https://keys.openpgp.org/vks/v1/by-fingerprint/6492E00686064BD8561BADBDA2547DFF0237D6EC' },
-    { rel: 'authorization_endpoint', href: 'https://indieauth.com/auth' },
+    { rel: 'me', href: 'https://github.com/kecrily' },
     { rel: 'webmention', href: 'https://webmention.io/kecrily.me/webmention' },
-    { rel: 'pingback', href: 'https://webmention.io/kecrily.me/xmlrpc' }
+    { rel: 'pingback', href: 'https://webmention.io/kecrily.me/xmlrpc' },
+    defineLink({ rel: 'indieauth-metadata', href: 'https://indiekey.id/.well-known/oauth-authorization-server/s/q7m9gdpwzzpgg7qg' })
   ]
 })
 </script>
