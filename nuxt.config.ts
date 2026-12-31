@@ -21,7 +21,7 @@ export default defineNuxtConfig({
       markdown: {
         highlight: {
           theme: 'nord',
-          langs: ['sh']
+          langs: ['sh', 'json', 'ini']
         },
         rehypePlugins: {
           'rehype-img-size': { options: { dir: 'public' } },
